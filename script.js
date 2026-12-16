@@ -2044,6 +2044,86 @@ function bindEvents() {
 }
 
 /* ============================================= */
+/* Page routing (สลับหน้าด้วย hash — state ชุดเดียวกันทุกหน้า) */
+/* ============================================= */
+const PAGES = [
+    { id: 'machine-overview', label: 'ภาพรวมข้อมูลเครื่อง' },
+    { id: 'coin-summary', label: 'สรุปเหรียญที่ต้องเติม' },
+    { id: 'product-refill-summary', label: 'สรุปสินค้าที่ต้องเติม' },
+    { id: 'machine-layout', label: 'แผนผังตู้' },
+    { id: 'product-list', label: 'ข้อมูลสินค้าทั้งหมด' }
+];
+
+const DEFAULT_PAGE_ID = 'machine-overview';
+
+function findPage(id) {
+    for (let i = 0; i < PAGES.length; i++) {
+        if (PAGES[i].id === id) {
+            return PAGES[i];
+        }
+    }
+    return null;
+}
+
+function pageIdFromHash() {
+    return (window.location.hash || '').replace(/^#/, '');
+}
+
+function ensurePageHash(pageId) {
+    if (pageIdFromHash() === pageId) {
+        return;
+    }
+    const next = window.location.pathname + window.location.search + '#' + pageId;
+    try {
+        history.replaceState(null, '', next);
+    } catch (error) {
+        // เปิดไฟล์ตรง ๆ (file://) บางเบราว์เซอร์ไม่ให้แก้ history — ลิงก์ hash ยังใช้งานได้
+    }
+}
+
+function scrollToPageTop() {
+    window.scrollTo(0, 0);
+    requestAnimationFrame(function () {
+        window.scrollTo(0, 0);
+    });
+}
+
+function applyPage(page, shouldScroll) {
+    document.documentElement.setAttribute('data-page', page.id);
+    document.title = page.label + ' · Vending Machine';
+    const links = document.querySelectorAll('.page-nav-link');
+    links.forEach(function (link) {
+        const active = link.getAttribute('data-page') === page.id;
+        link.classList.toggle('is-active', active);
+        if (active) {
+            link.setAttribute('aria-current', 'page');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+    });
+    if (shouldScroll) {
+        scrollToPageTop();
+    }
+}
+
+function syncPageFromHash(shouldScroll) {
+    const page = findPage(pageIdFromHash()) || findPage(DEFAULT_PAGE_ID);
+    ensurePageHash(page.id);
+    applyPage(page, shouldScroll);
+}
+
+function initRouting() {
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+    syncPageFromHash(false);
+    window.addEventListener('hashchange', function () {
+        syncPageFromHash(true);
+    });
+    window.addEventListener('load', scrollToPageTop);
+}
+
+/* ============================================= */
 /* Initialization (เริ่มต้นการทำงาน) */
 /* ============================================= */
 function loadDefaultData() {
@@ -2055,6 +2135,7 @@ function loadDefaultData() {
 
 function init() {
     bindEvents();
+    initRouting();
     const stored = loadState();
     if (stored && applyState(stored)) {
         renderAll();
