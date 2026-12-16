@@ -7,6 +7,30 @@
     <meta name="author" content="Vending Machine Management">
     <title>Vending Machine Management System</title>
 
+    <script>
+        (function () {
+            var pages = {
+                'machine-overview': true,
+                'coin-summary': true,
+                'product-refill-summary': true,
+                'machine-layout': true,
+                'product-list': true
+            };
+            var hash = (location.hash || '').replace(/^#/, '');
+            if (!pages[hash]) {
+                hash = 'machine-overview';
+            }
+            document.documentElement.setAttribute('data-page', hash);
+            if ((location.hash || '') !== '#' + hash) {
+                try {
+                    history.replaceState(null, '', location.pathname + location.search + '#' + hash);
+                } catch (error) {
+                    // เปิดไฟล์ตรง ๆ (file://) บางเบราว์เซอร์ไม่ให้แก้ history
+                }
+            }
+        })();
+    </script>
+
     <link rel="stylesheet" href="style.css">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
@@ -23,9 +47,10 @@
 </head>
 <body>
 
+    <div class="app-chrome">
     <header class="main-header">
         <div class="header-inner">
-            <div class="logo">
+            <a class="logo" href="#machine-overview" aria-label="ไปหน้าภาพรวมข้อมูลเครื่อง">
                 <div class="logo-icon">
 
                 </div>
@@ -33,7 +58,7 @@
                     <h1>Vending Machine</h1>
                     <span>Management System</span>
                 </div>
-            </div>
+            </a>
 
             <div class="import-export-controls">
                 <div class="control-group import-group">
@@ -102,6 +127,44 @@
         </div>
     </header>
 
+    <nav class="page-nav" aria-label="เมนูหน้า">
+        <a class="page-nav-link" href="#machine-overview" data-page="machine-overview" aria-label="ภาพรวมข้อมูลเครื่อง">
+            <i class="fa-solid fa-server" aria-hidden="true"></i>
+            <span class="page-nav-label">
+                <span class="page-nav-label-short">ภาพรวม<br>เครื่อง</span>
+                <span class="page-nav-label-full">ภาพรวมข้อมูลเครื่อง</span>
+            </span>
+        </a>
+        <a class="page-nav-link" href="#coin-summary" data-page="coin-summary" aria-label="สรุปเหรียญที่ต้องเติม">
+            <i class="fa-solid fa-coins" aria-hidden="true"></i>
+            <span class="page-nav-label">
+                <span class="page-nav-label-short">สรุป<br>เหรียญ</span>
+                <span class="page-nav-label-full">สรุปเหรียญที่ต้องเติม</span>
+            </span>
+        </a>
+        <a class="page-nav-link" href="#product-refill-summary" data-page="product-refill-summary" aria-label="สรุปสินค้าที่ต้องเติม">
+            <i class="fa-solid fa-box-open" aria-hidden="true"></i>
+            <span class="page-nav-label">
+                <span class="page-nav-label-short">สรุป<br>สินค้า</span>
+                <span class="page-nav-label-full">สรุปสินค้าที่ต้องเติม</span>
+            </span>
+        </a>
+        <a class="page-nav-link" href="#machine-layout" data-page="machine-layout" aria-label="แผนผังตู้">
+            <i class="fa-solid fa-warehouse" aria-hidden="true"></i>
+            <span class="page-nav-label">
+                <span class="page-nav-label-short">แผนผัง<br>ตู้</span>
+                <span class="page-nav-label-full">แผนผังตู้</span>
+            </span>
+        </a>
+        <a class="page-nav-link" href="#product-list" data-page="product-list" aria-label="ข้อมูลสินค้าทั้งหมด">
+            <i class="fa-solid fa-list" aria-hidden="true"></i>
+            <span class="page-nav-label">
+                <span class="page-nav-label-short">ข้อมูล<br>สินค้า</span>
+                <span class="page-nav-label-full">ข้อมูลสินค้าทั้งหมด</span>
+            </span>
+        </a>
+    </nav>
+
     <div id="notification-bar" class="notification-bar hidden">
         <div class="notification-content">
             <i class="fa-solid fa-circle-info" id="notification-icon"></i>
@@ -111,10 +174,11 @@
             <i class="fa-solid fa-xmark"></i>
         </button>
     </div>
+    </div>
 
     <main class="container">
 
-        <section id="machine-overview" class="dashboard-section">
+        <section id="panel-machine-overview" class="dashboard-section" data-page-panel="machine-overview">
             <div class="section-header">
                 <h2>
                     <i class="fa-solid fa-server"></i>
@@ -223,7 +287,7 @@
             </div>
         </section>
 
-        <section id="coin-summary" class="dashboard-section">
+        <section id="panel-coin-summary" class="dashboard-section" data-page-panel="coin-summary">
             <div class="section-header">
                 <h2>
                     <i class="fa-solid fa-coins"></i>
@@ -315,7 +379,7 @@
             </div>
         </section>
 
-        <section id="product-refill-summary" class="dashboard-section">
+        <section id="panel-product-refill-summary" class="dashboard-section" data-page-panel="product-refill-summary">
             <div class="section-header">
                 <h2>
                     <i class="fa-solid fa-box-open"></i>
@@ -389,7 +453,7 @@
             </div>
         </section>
 
-        <section id="machine-layout" class="dashboard-section">
+        <section id="panel-machine-layout" class="dashboard-section" data-page-panel="machine-layout">
             <div class="section-header">
                 <h2>
                     <i class="fa-solid fa-warehouse"></i>
@@ -425,7 +489,7 @@
             </div>
         </section>
 
-        <section id="product-list" class="dashboard-section">
+        <section id="panel-product-list" class="dashboard-section" data-page-panel="product-list">
             <div class="section-header">
                 <h2>
                     <i class="fa-solid fa-list"></i>
