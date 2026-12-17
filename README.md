@@ -3,9 +3,9 @@
 ระบบจัดการตู้จำหน่ายสินค้าอัตโนมัติ (Vending Machine Management System) — เว็บแอปสำหรับนำเข้าข้อมูลตู้
 ตรวจสอบสถานะเครื่อง สรุปเหรียญ/สินค้าที่ต้องเติม และส่งออกรายการเติมสินค้าเป็นไฟล์ Excel/CSV/JSON
 
-> 🌐 **ใช้งานออนไลน์:** https://saharatyokthuan.github.io/ivenmachine/
+> 🌐 **ใช้งานออนไลน์:** https://olympus-xi.github.io/ivenmachine/
 >
-> 📦 **ซอร์สโค้ด:** https://github.com/saharatyokthuan/ivenmachine
+> 📦 **ซอร์สโค้ด:** https://github.com/olympus-xi/ivenmachine
 
 ---
 
@@ -23,7 +23,7 @@
 | แผนผังตู้ | `#machine-layout` |
 | ข้อมูลสินค้าทั้งหมด | `#product-list` |
 
-ตัวอย่าง: https://saharatyokthuan.github.io/ivenmachine/#coin-summary
+ตัวอย่าง: https://olympus-xi.github.io/ivenmachine/#coin-summary
 
 ---
 
